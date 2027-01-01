@@ -16,10 +16,10 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> Â·
-  <a href="#architecture">Architecture</a> Â·
-  <a href="#getting-started">Getting started</a> Â·
-  <a href="#running-tests">Tests</a> Â·
+  <a href="#overview">Overview</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#running-tests">Tests</a> ·
   <a href="#limitations">Limitations</a>
 </p>
 
@@ -55,12 +55,12 @@ flowchart LR
 
 Main implementation packages:
 
-- `client` â€” request construction, response validation, and interactive shell
-- `server/consensus` â€” leader flow, quorum handling, and threshold signatures
-- `shared/network` â€” fair-loss, stubborn, perfect, and authenticated links
-- `server/execution` â€” EVM execution and contract integration
-- `server/node` â€” replica lifecycle, block storage, and genesis materialization
-- `shared/config` â€” configuration and genesis validation
+- `client` — request construction, response validation, and interactive shell
+- `server/consensus` — leader flow, quorum handling, and threshold signatures
+- `shared/network` — fair-loss, stubborn, perfect, and authenticated links
+- `server/execution` — EVM execution and contract integration
+- `server/node` — replica lifecycle, block storage, and genesis materialization
+- `shared/config` — configuration and genesis validation
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the request path, network stack, storage boundary, and adversarial test harness.
 
@@ -126,7 +126,7 @@ GitHub Actions executes `mvn -B clean verify` on pushes and pull requests.
 
 ## Project origins
 
-Developed for the **Highly Dependable Systems** course at Instituto Superior TÃ©cnico, University of Lisbon, to study Byzantine fault-tolerant replication, threshold cryptography, and deterministic EVM execution under adversarial network conditions.
+Developed for the **Highly Dependable Systems** course at Instituto Superior Técnico, University of Lisbon, to study Byzantine fault-tolerant replication, threshold cryptography, and deterministic EVM execution under adversarial network conditions.
 
 ## License
 
