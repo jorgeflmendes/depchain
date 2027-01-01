@@ -1,46 +1,42 @@
-# DepChain
+<h1 align="center">DepChain</h1>
 
-> A permissioned Byzantine fault-tolerant blockchain for studying dependable replication under adversarial behavior.
+<p align="center">
+  <strong>A permissioned Byzantine fault-tolerant blockchain in Java 21.</strong>
+</p>
 
-[![Tests](https://github.com/jorgeflmendes/depchain/actions/workflows/tests.yml/badge.svg)](https://github.com/jorgeflmendes/depchain/actions/workflows/tests.yml)
-[![Java 21](https://img.shields.io/badge/Java-21-blue)](https://adoptium.net/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<p align="center">
+  HotStuff-inspired consensus, threshold signatures, persistent block storage, Hyperledger Besu EVM execution, and adversarial cluster tests.
+</p>
 
-DepChain is a systems and security project that combines a HotStuff-inspired
-consensus flow, authenticated communication, threshold cryptography, persistent
-block storage, and EVM-backed transaction execution. Its integration suite
-exercises both honest clusters and deliberately Byzantine participants.
+<p align="center">
+  <a href="https://github.com/jorgeflmendes/depchain/actions/workflows/tests.yml"><img src="https://github.com/jorgeflmendes/depchain/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D4ED8" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Java-21-20201D" alt="Java 21">
+  <img src="https://img.shields.io/badge/EVM-Hyperledger%20Besu-20201D" alt="Hyperledger Besu EVM">
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> Â·
+  <a href="#architecture">Architecture</a> Â·
+  <a href="#getting-started">Getting started</a> Â·
+  <a href="#running-tests">Tests</a> Â·
+  <a href="#limitations">Limitations</a>
+</p>
 
 ## Overview
 
-The system runs a configurable permissioned replica cluster that tolerates up
-to `f` Byzantine faults when `n >= 3f + 1`. Clients submit signed requests,
-replicas establish consensus on ordered blocks, and deterministic execution
-updates EVM-backed state. Replay protection and persistence recovery are tested
-as first-class protocol concerns.
+DepChain runs a configurable permissioned replica cluster that tolerates up to `f` Byzantine faults when `n >= 3f + 1`. Clients submit signed requests, replicas establish consensus on ordered blocks via a HotStuff-inspired quorum flow with threshold signatures, and deterministic execution updates EVM-backed state. Replay protection and persistence recovery are tested under both honest and deliberately Byzantine clusters.
 
-This project demonstrates protocol design, defensive validation, cryptographic
-message handling, concurrent networking, deterministic execution, and
-adversarial integration testing.
-
-## Academic Context
-
-This project was developed as part of the **Highly Dependable Systems** course
-unit at **Instituto Superior Técnico, University of Lisbon**.
-
-This project explores dependable distributed systems, fault tolerance,
-replication, and blockchain-inspired consistency mechanisms.
-
-## Key Features
+## Key features
 
 - HotStuff-inspired consensus and quorum-certificate validation
-- Authenticated client and replica communication
+- Authenticated client and replica communication over Protobuf
 - Threshold-signature exchange and key-material tooling
 - Deterministic request processing with replay protection
-- EVM execution with bundled Solidity contracts
-- Persistent block storage and recovery behavior
+- EVM execution with Hyperledger Besu and bundled Solidity contracts
+- Persistent block storage and crash-recovery handling
 - Honest, Byzantine, and adversarial-network integration tests
-- YAML-based cluster configuration with invariant validation
+- YAML cluster configuration with startup invariant validation
 
 ## Architecture
 
@@ -57,28 +53,18 @@ flowchart LR
     QUORUM --> CONSENSUS
 ```
 
-The main implementation areas are:
+Main implementation packages:
 
-- `client`: request construction, response validation, and interactive shell
-- `server/consensus`: leader flow, quorum handling, and threshold signatures
-- `shared/network`: fair-loss, stubborn, perfect, and authenticated links
-- `server/execution`: EVM execution and contract integration
-- `server/node`: replica lifecycle, block storage, and genesis materialization
-- `shared/config`: configuration and genesis validation
+- `client` â€” request construction, response validation, and interactive shell
+- `server/consensus` â€” leader flow, quorum handling, and threshold signatures
+- `shared/network` â€” fair-loss, stubborn, perfect, and authenticated links
+- `server/execution` â€” EVM execution and contract integration
+- `server/node` â€” replica lifecycle, block storage, and genesis materialization
+- `shared/config` â€” configuration and genesis validation
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the request path,
-network stack, storage boundary, and adversarial test harness.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the request path, network stack, storage boundary, and adversarial test harness.
 
-## Tech Stack
-
-- Java 21 and Maven
-- Protocol Buffers
-- Hyperledger Besu EVM libraries
-- Solidity
-- JUnit 5, Surefire, and Failsafe
-- GitHub Actions
-
-## Repository Structure
+## Repository structure
 
 ```text
 .
@@ -92,7 +78,7 @@ network stack, storage boundary, and adversarial test harness.
 `-- pom.xml
 ```
 
-## Getting Started
+## Getting started
 
 Prerequisites: Java 21+ and Maven 3.6.3+.
 
@@ -118,40 +104,30 @@ Start the client shell:
 mvn -q exec:java@client "-Dexec.args=--config config/config.yaml --client-id client"
 ```
 
-Representative commands include `depcoin-transfer`, `depcoin-balance`,
-`ist-transfer`, `ist-balance`, `contract-call`, and `my-address`.
+Representative commands include `depcoin-transfer`, `depcoin-balance`, `ist-transfer`, `ist-balance`, `contract-call`, and `my-address`.
 
-## Running Tests
+## Running tests
 
 ```bash
 mvn test
 mvn verify
 ```
 
-`mvn verify` includes integration scenarios for invalid quorum certificates,
-equivocation, Byzantine replica behavior, forged responses, duplicated and
-reordered traffic, replay protection, and persistence failure recovery.
+`mvn verify` runs integration scenarios covering invalid quorum certificates, equivocation, Byzantine replicas, forged responses, duplicated and reordered traffic, replay protection, and persistence failure recovery.
 
-GitHub Actions runs `mvn -B clean verify` on pushes and pull requests.
+GitHub Actions executes `mvn -B clean verify` on pushes and pull requests.
 
 ## Limitations
 
-- The project is a research and teaching prototype, not a production blockchain.
-- The default configuration is intended for local experimentation.
-- Operational deployment, membership changes, and production key management
-  are outside the current scope.
-- Hyperledger Besu may emit a platform-specific native-library warning on
-  Windows; the warning alone does not necessarily indicate a failed run.
+- Research and teaching prototype, not a production blockchain.
+- Default configuration targets local experimentation.
+- Dynamic membership changes and production key management are outside the current scope.
+- Hyperledger Besu may emit a platform-specific native-library warning on Windows; the warning alone does not indicate a failed run.
 
-## Roadmap
+## Project origins
 
-- Add a reproducible latency and throughput benchmark harness
-- Publish protocol sequence diagrams and a formal fault-model summary
-- Add containerized multi-replica startup
-- Expose runtime consensus and storage metrics
+Developed for the **Highly Dependable Systems** course at Instituto Superior TÃ©cnico, University of Lisbon, to study Byzantine fault-tolerant replication, threshold cryptography, and deterministic EVM execution under adversarial network conditions.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Security reports should follow
-[SECURITY.md](SECURITY.md), and contributions should follow
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Licensed under the [MIT License](LICENSE). Security reports should follow [SECURITY.md](SECURITY.md), and contributions should follow [CONTRIBUTING.md](CONTRIBUTING.md).
